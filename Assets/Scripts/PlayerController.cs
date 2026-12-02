@@ -17,6 +17,8 @@ public class PlayerController : MonoBehaviour
     public bool canMove = true;
     private Animator animator;
     private SpriteRenderer sr;
+    float stillTimer;
+    const float capeIdleDelay = 3f;
 
     void Awake()
     {
@@ -28,7 +30,12 @@ public class PlayerController : MonoBehaviour
 
     void Update()
     {
-        if (!canMove) { moveInput = 0f; return; }
+        if (!canMove)
+        {
+            moveInput = 0f;
+            UpdateCapeIdle(false); 
+            return;
+        }
         Keyboard kb = Keyboard.current;
         if (kb == null) return;
 
@@ -48,6 +55,8 @@ public class PlayerController : MonoBehaviour
             rb.linearVelocity = new Vector2(rb.linearVelocity.x, jumpForce);
         }
 
+        bool isStill = Mathf.Abs(moveInput) < 0.01f && isGrounded;
+        UpdateCapeIdle(isStill);
 
         animator.SetFloat("Speed", Mathf.Abs(moveInput));
         animator.SetBool("IsGrounded", isGrounded);
@@ -55,6 +64,21 @@ public class PlayerController : MonoBehaviour
 
         if (moveInput > 0.01f) sr.flipX = false;
         else if (moveInput < -0.01f) sr.flipX = true;
+    }
+
+    void UpdateCapeIdle(bool isStill)
+    {
+        if (isStill)
+        {
+            stillTimer += Time.deltaTime;
+            if (stillTimer >= capeIdleDelay)
+                animator.SetBool("capeIdle", true);
+        }
+        else
+        {
+            stillTimer = 0f;
+            animator.SetBool("capeIdle", false);
+        }
     }
 
     void FixedUpdate()

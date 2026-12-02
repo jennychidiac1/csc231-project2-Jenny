@@ -73,6 +73,8 @@ public class Cauldron : MonoBehaviour
         Refresh();
     }
 
+    [SerializeField] PotionPopup potionPopup;
+
     public void Brew()
     {
         Customer c = GameFlow.Instance.CurrentCustomer();

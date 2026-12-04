@@ -10481,6 +10481,7 @@ MonoBehaviour:
   promptText: {fileID: 797293164}
   player: {fileID: 1734527738}
   maxIngredients: 2
+  potionPopup: {fileID: 0}
 --- !u!1 &1280987625
 GameObject:
   m_ObjectHideFlags: 0

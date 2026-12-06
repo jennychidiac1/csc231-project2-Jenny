@@ -26,6 +26,7 @@ public class PauseMenu : MonoBehaviour
             if (isPaused) Resume();
             else Pause();
         }
+        if (BookMenu.IsOpen) return;
     }
 
     void Pause()

@@ -21,7 +21,7 @@ public class PauseMenu : MonoBehaviour
         if (kb == null) return;
         if (EndScreens.Instance != null && EndScreens.Instance.IsShowing) return;
 
-        if (kb.escapeKey.wasPressedThisFrame)
+        if (kb.escapeKey.wasPressedThisFrame || kb.pKey.wasPressedThisFrame)
         {
             if (isPaused) Resume();
             else Pause();

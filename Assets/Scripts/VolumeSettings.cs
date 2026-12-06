@@ -23,7 +23,6 @@ public static class VolumeSettings
         Mixer.SetFloat("SFXVolume", ToDecibels(value));
     }
 
-    // Mixers use decibels (a log scale); sliders are linear 0 to 1.
     static float ToDecibels(float value)
     {
         return Mathf.Log10(Mathf.Max(value, 0.0001f)) * 20f;

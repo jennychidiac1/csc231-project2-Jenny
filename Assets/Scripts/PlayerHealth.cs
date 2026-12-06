@@ -74,9 +74,12 @@ public class PlayerHealth : MonoBehaviour
         animator.SetFloat("Speed", 0f);
         animator.SetTrigger("Dead");
         yield return new WaitForSeconds(respawnDelay);
+        EndScreens.Instance.ShowGameOver();
+    }
+    public void ContinueAfterGameOver()
+    {
         Respawn();
     }
-
     void Respawn()
     {
         transform.position = respawnPosition;

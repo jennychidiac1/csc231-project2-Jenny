@@ -9,6 +9,6 @@ public class LevelGoal : MonoBehaviour
     {
         if (!other.CompareTag("Player")) return;
         SaveSystem.UnlockLevel(thisLevelNumber + 1);
-        SceneManager.LoadScene("LevelSelect"); // temporary: Day 4 swaps this for the win screen
+        EndScreens.Instance.ShowWin();
     }
 }

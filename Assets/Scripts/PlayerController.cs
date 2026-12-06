@@ -30,6 +30,7 @@ public class PlayerController : MonoBehaviour
 
     void Update()
     {
+        if (Time.timeScale == 0f) return;
         if (!canMove)
         {
             moveInput = 0f;

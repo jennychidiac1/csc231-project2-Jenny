@@ -9,6 +9,7 @@ public class GameFlow : MonoBehaviour
     [SerializeField] private GameObject winPanel;
     [SerializeField] private GameObject gameOverPanel;
     [SerializeField] private PlayerController player;
+    [SerializeField] private int thisLevelNumber = 1;
 
     private int served;
     private int angry;
@@ -52,18 +53,21 @@ public class GameFlow : MonoBehaviour
             AudioManager.Instance.PlayWin();
             Ended = true;
             player.canMove = false;
-            winPanel.SetActive(true);
+            SaveSystem.UnlockLevel(thisLevelNumber + 1);
+            EndScreens.Instance.ShowWin();
         }
     }
 
     public void Restart()
     {
         MenuManager.skipTitle = true;
+        Time.timeScale = 1f;
         SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
     }
 
     public void Quit()
     {
-        Application.Quit();
+        Time.timeScale = 1f;
+        SceneManager.LoadScene("MainMenu");
     }
 }

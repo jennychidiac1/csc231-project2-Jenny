@@ -8,6 +8,7 @@ public class Enemy : MonoBehaviour
     [SerializeField] private float chaseRange = 8f;
     [SerializeField] private bool spriteFacesRight = true;
     [SerializeField] private float deathTime = 1.2f;
+    [SerializeField] private bool hasHitAnimation = false;
 
     [Header("Attack")]
     [SerializeField] private float attackRange = 1.3f;
@@ -19,6 +20,7 @@ public class Enemy : MonoBehaviour
     [SerializeField] private bool flying = false;
     [SerializeField] private float hoverHeight = 2.5f;
     [SerializeField] private float diveSpeed = 7f;
+    [SerializeField] private bool hasHitAnimation = false;
 
     private Rigidbody2D rb;
     private SpriteRenderer sr;
@@ -38,7 +40,7 @@ public class Enemy : MonoBehaviour
         sr = GetComponentInChildren<SpriteRenderer>();
         animator = GetComponentInChildren<Animator>();
         baseColor = sr.color;
-        if (flying) rb.gravityScale = 0f;   // bats don't fall
+        if (flying) rb.gravityScale = 0f;   
     }
 
     void OnEnable()
@@ -74,7 +76,7 @@ public class Enemy : MonoBehaviour
 
         if (attacking)
         {
-            // ground enemies stand still while attacking; the bat is moved by Swoop()
+            
             if (!flying) rb.linearVelocity = new Vector2(0f, rb.linearVelocity.y);
             return;
         }
@@ -115,7 +117,7 @@ public class Enemy : MonoBehaviour
         }
     }
 
-    // Bat behaviour: hover above the player, then swoop when lined up.
+    
     void FlyingMove(float dx, float dist)
     {
         if (dist >= chaseRange)
@@ -133,7 +135,7 @@ public class Enemy : MonoBehaviour
 
         Vector2 hoverPoint = new Vector2(player.position.x, player.position.y + hoverHeight);
         Vector2 toPoint = hoverPoint - (Vector2)transform.position;
-        rb.linearVelocity = Vector2.ClampMagnitude(toPoint * 2f, moveSpeed); // slows down as it arrives
+        rb.linearVelocity = Vector2.ClampMagnitude(toPoint * 2f, moveSpeed); 
         SetSpeed(1f);
     }
 
@@ -141,8 +143,9 @@ public class Enemy : MonoBehaviour
     {
         attacking = true;
         nextAttackTime = Time.time + attackCooldown;
+        if (animator != null) animator.SetTrigger("Attack1");
 
-        Vector2 target = player.position;   // aims where she WAS, so she can dodge
+        Vector2 target = player.position;   
         bool hit = false;
         float t = 0f;
 
@@ -195,7 +198,11 @@ public class Enemy : MonoBehaviour
         health -= amount;
 
         if (health <= 0f) StartCoroutine(Die());
-        else StartCoroutine(Flash());
+        else
+        {
+            if (hasHitAnimation && animator != null) animator.SetTrigger("Hit");
+            StartCoroutine(Flash());
+        }
     }
 
     IEnumerator Die()

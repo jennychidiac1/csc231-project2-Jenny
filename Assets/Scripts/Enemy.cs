@@ -15,6 +15,11 @@ public class Enemy : MonoBehaviour
     [SerializeField] private float hitDelay = 0.3f;
     [SerializeField] private int attackDamage = 1;
 
+    [Header("Flying (bat)")]
+    [SerializeField] private bool flying = false;
+    [SerializeField] private float hoverHeight = 2.5f;
+    [SerializeField] private float diveSpeed = 7f;
+
     private Rigidbody2D rb;
     private SpriteRenderer sr;
     private Animator animator;
@@ -33,6 +38,7 @@ public class Enemy : MonoBehaviour
         sr = GetComponentInChildren<SpriteRenderer>();
         animator = GetComponentInChildren<Animator>();
         baseColor = sr.color;
+        if (flying) rb.gravityScale = 0f;   // bats don't fall
     }
 
     void OnEnable()
@@ -68,7 +74,8 @@ public class Enemy : MonoBehaviour
 
         if (attacking)
         {
-            rb.linearVelocity = new Vector2(0f, rb.linearVelocity.y);
+            // ground enemies stand still while attacking; the bat is moved by Swoop()
+            if (!flying) rb.linearVelocity = new Vector2(0f, rb.linearVelocity.y);
             return;
         }
 
@@ -79,6 +86,12 @@ public class Enemy : MonoBehaviour
         if (dist < chaseRange)
         {
             sr.flipX = spriteFacesRight ? dir < 0f : dir > 0f;
+        }
+
+        if (flying)
+        {
+            FlyingMove(dx, dist);
+            return;
         }
 
         bool inAttackRange = dist <= attackRange
@@ -100,6 +113,56 @@ public class Enemy : MonoBehaviour
             rb.linearVelocity = new Vector2(0f, rb.linearVelocity.y);
             SetSpeed(0f);
         }
+    }
+
+    // Bat behaviour: hover above the player, then swoop when lined up.
+    void FlyingMove(float dx, float dist)
+    {
+        if (dist >= chaseRange)
+        {
+            rb.linearVelocity = Vector2.zero;
+            SetSpeed(0f);
+            return;
+        }
+
+        if (Mathf.Abs(dx) < 1f && Time.time >= nextAttackTime)
+        {
+            StartCoroutine(Swoop());
+            return;
+        }
+
+        Vector2 hoverPoint = new Vector2(player.position.x, player.position.y + hoverHeight);
+        Vector2 toPoint = hoverPoint - (Vector2)transform.position;
+        rb.linearVelocity = Vector2.ClampMagnitude(toPoint * 2f, moveSpeed); // slows down as it arrives
+        SetSpeed(1f);
+    }
+
+    IEnumerator Swoop()
+    {
+        attacking = true;
+        nextAttackTime = Time.time + attackCooldown;
+
+        Vector2 target = player.position;   // aims where she WAS, so she can dodge
+        bool hit = false;
+        float t = 0f;
+
+        while (t < 0.5f && !dead)
+        {
+            Vector2 dir = (target - (Vector2)transform.position).normalized;
+            rb.linearVelocity = dir * diveSpeed;
+
+            if (!hit && playerHealth != null
+                && Vector2.Distance(player.position, transform.position) <= attackRange)
+            {
+                playerHealth.TakeDamage(attackDamage);
+                hit = true;
+            }
+
+            t += Time.deltaTime;
+            yield return null;
+        }
+
+        attacking = false;
     }
 
     IEnumerator Attack()

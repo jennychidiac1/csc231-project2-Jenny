@@ -1,6 +1,10 @@
 using UnityEngine;
 
-public enum IngredientType { VoodooDoll, ZombieHand, Feather, Jewelry, MandrakeRoot }
+public enum IngredientType
+{
+    VoodooDoll, ZombieHand, Feather, Jewelry, MandrakeRoot,
+    AmethystCluster, Frostglass, Verdantite, Emberstone, Deepglow
+}
 public class IngredientPickup : MonoBehaviour
 {
     [SerializeField] private IngredientType type;

@@ -8,7 +8,6 @@ public class Enemy : MonoBehaviour
     [SerializeField] private float chaseRange = 8f;
     [SerializeField] private bool spriteFacesRight = true;
     [SerializeField] private float deathTime = 1.2f;
-    [SerializeField] private bool hasHitAnimation = false;
 
     [Header("Attack")]
     [SerializeField] private float attackRange = 1.3f;

@@ -13,6 +13,7 @@ public class Cauldron : MonoBehaviour
     [SerializeField] private GameObject promptText;
     [SerializeField] private PlayerController player;
     [SerializeField] private int maxIngredients = 2;
+    [SerializeField] private int firstIngredientIndex = 0;
 
     private bool playerNear;
     private bool open;
@@ -150,7 +151,7 @@ public class Cauldron : MonoBehaviour
 
         for (int i = 0; i < countLabels.Length; i++)
         {
-            IngredientType type = (IngredientType)i;
+            IngredientType type = (IngredientType)(firstIngredientIndex + i);
             int left = IngredientInventory.Instance.Get(type) - CountSelected(type);
             countLabels[i].text = Nice(type) + " x" + left;
         }

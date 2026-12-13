@@ -1,0 +1,392 @@
+fileFormatVersion: 2
+guid: 7280aab4a3699654c8b4c7508aad226e
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 6161387387757064745
+    second: Stylized Purple Fantasy Treasure Chest_0
+  - first:
+      213: 7969387504990972336
+    second: Stylized Purple Fantasy Treasure Chest_1
+  - first:
+      213: 5581418438702272594
+    second: Stylized Purple Fantasy Treasure Chest_2
+  - first:
+      213: -5698605218351841902
+    second: Stylized Purple Fantasy Treasure Chest_3
+  - first:
+      213: 4676165894060747466
+    second: Stylized Purple Fantasy Treasure Chest_4
+  - first:
+      213: 8709679430899589748
+    second: Stylized Purple Fantasy Treasure Chest_5
+  - first:
+      213: -7210342770579336773
+    second: Stylized Purple Fantasy Treasure Chest_6
+  - first:
+      213: 4347068753891621873
+    second: Stylized Purple Fantasy Treasure Chest_7
+  - first:
+      213: 2873210698479370783
+    second: Stylized Purple Fantasy Treasure Chest_8
+  - first:
+      213: 6073447764177759243
+    second: Stylized Purple Fantasy Treasure Chest_9
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 1
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationMethod: 0
+  spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Stylized Purple Fantasy Treasure Chest_0
+      rect:
+        serializedVersion: 2
+        x: 467
+        y: 989
+        width: 17
+        height: 31
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 922f4da4f25a18550800000000000000
+      internalID: 6161387387757064745
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Stylized Purple Fantasy Treasure Chest_1
+      rect:
+        serializedVersion: 2
+        x: 483
+        y: 1009
+        width: 16
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0b96c6056b3f89e60800000000000000
+      internalID: 7969387504990972336
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Stylized Purple Fantasy Treasure Chest_2
+      rect:
+        serializedVersion: 2
+        x: 524
+        y: 985
+        width: 55
+        height: 35
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2501aa59f7e257d40800000000000000
+      internalID: 5581418438702272594
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Stylized Purple Fantasy Treasure Chest_3
+      rect:
+        serializedVersion: 2
+        x: 619
+        y: 961
+        width: 55
+        height: 60
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 29d73f41fbc7ae0b0800000000000000
+      internalID: -5698605218351841902
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Stylized Purple Fantasy Treasure Chest_4
+      rect:
+        serializedVersion: 2
+        x: 687
+        y: 977
+        width: 57
+        height: 43
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: acaa942fa1415e040800000000000000
+      internalID: 4676165894060747466
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Stylized Purple Fantasy Treasure Chest_5
+      rect:
+        serializedVersion: 2
+        x: 743
+        y: 962
+        width: 207
+        height: 93
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 472eb4aeb4ffed870800000000000000
+      internalID: 8709679430899589748
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Stylized Purple Fantasy Treasure Chest_6
+      rect:
+        serializedVersion: 2
+        x: 578
+        y: 963
+        width: 23
+        height: 41
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bb110d2c377bfeb90800000000000000
+      internalID: -7210342770579336773
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Stylized Purple Fantasy Treasure Chest_7
+      rect:
+        serializedVersion: 2
+        x: 602
+        y: 972
+        width: 13
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1fbf8e9fff3e35c30800000000000000
+      internalID: 4347068753891621873
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Stylized Purple Fantasy Treasure Chest_8
+      rect:
+        serializedVersion: 2
+        x: 64
+        y: 31
+        width: 1315
+        height: 840
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f1207b748e1bfd720800000000000000
+      internalID: 2873210698479370783
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Stylized Purple Fantasy Treasure Chest_9
+      rect:
+        serializedVersion: 2
+        x: 354
+        y: 0
+        width: 26
+        height: 32
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b0ca4b12098394450800000000000000
+      internalID: 6073447764177759243
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 5e97eb03825dee720800000000000000
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      Stylized Purple Fantasy Treasure Chest_0: 6161387387757064745
+      Stylized Purple Fantasy Treasure Chest_1: 7969387504990972336
+      Stylized Purple Fantasy Treasure Chest_2: 5581418438702272594
+      Stylized Purple Fantasy Treasure Chest_3: -5698605218351841902
+      Stylized Purple Fantasy Treasure Chest_4: 4676165894060747466
+      Stylized Purple Fantasy Treasure Chest_5: 8709679430899589748
+      Stylized Purple Fantasy Treasure Chest_6: -7210342770579336773
+      Stylized Purple Fantasy Treasure Chest_7: 4347068753891621873
+      Stylized Purple Fantasy Treasure Chest_8: 2873210698479370783
+      Stylized Purple Fantasy Treasure Chest_9: 6073447764177759243
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

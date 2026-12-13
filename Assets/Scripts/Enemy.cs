@@ -11,15 +11,25 @@ public class Enemy : MonoBehaviour
 
     [Header("Attack")]
     [SerializeField] private float attackRange = 1.3f;
+    [SerializeField] private float attackVerticalRange = 1.5f;
     [SerializeField] private float attackCooldown = 1.5f;
     [SerializeField] private float hitDelay = 0.3f;
     [SerializeField] private int attackDamage = 1;
+
+    [Header("Animation")]
+    [SerializeField] private bool hasHitAnimation = false;
 
     [Header("Flying (bat)")]
     [SerializeField] private bool flying = false;
     [SerializeField] private float hoverHeight = 2.5f;
     [SerializeField] private float diveSpeed = 7f;
-    [SerializeField] private bool hasHitAnimation = false;
+
+    [Header("Boss")]
+    [SerializeField] private bool bossMode = false;
+    [SerializeField] private float jumpForce = 12f;
+    [SerializeField] private float jumpCooldown = 2f;
+    [SerializeField] private float enrageSpeedMultiplier = 1.8f;
+    [SerializeField] private float hurtCooldown = 1.2f;
 
     private Rigidbody2D rb;
     private SpriteRenderer sr;
@@ -30,8 +40,15 @@ public class Enemy : MonoBehaviour
     private bool poppedIn;
     private bool dead;
     private bool attacking;
-    private bool useSecondAttack;
+    private int attackIndex;
     private float nextAttackTime;
+    private float maxHealth;
+    private bool enraged;
+    private float nextJumpTime;
+    private float nextHurtTime;
+
+    public float Health01 => Mathf.Clamp01(health / maxHealth);
+    public event System.Action OnDied;
 
     void Awake()
     {
@@ -39,11 +56,17 @@ public class Enemy : MonoBehaviour
         sr = GetComponentInChildren<SpriteRenderer>();
         animator = GetComponentInChildren<Animator>();
         baseColor = sr.color;
-        if (flying) rb.gravityScale = 0f;   
+        maxHealth = health;
+        if (flying) rb.gravityScale = 0f;  
     }
 
     void OnEnable()
     {
+        if (bossMode)
+        {
+            poppedIn = true;  
+            return;
+        }
         StartCoroutine(PopIn());
     }
 
@@ -73,9 +96,11 @@ public class Enemy : MonoBehaviour
     {
         if (dead || player == null || !poppedIn) return;
 
+        if (bossMode) UpdateAirState();
+
         if (attacking)
         {
-            
+           
             if (!flying) rb.linearVelocity = new Vector2(0f, rb.linearVelocity.y);
             return;
         }
@@ -96,7 +121,7 @@ public class Enemy : MonoBehaviour
         }
 
         bool inAttackRange = dist <= attackRange
-            && Mathf.Abs(player.position.y - transform.position.y) < 1.5f;
+            && Mathf.Abs(player.position.y - transform.position.y) < attackVerticalRange;
 
         if (inAttackRange)
         {
@@ -107,12 +132,33 @@ public class Enemy : MonoBehaviour
         else if (moveSpeed > 0f && dist < chaseRange)
         {
             rb.linearVelocity = new Vector2(dir * moveSpeed, rb.linearVelocity.y);
-            SetSpeed(1f);
+            SetSpeed(bossMode ? Mathf.Abs(dir * moveSpeed) : 1f);
+            if (bossMode) TryJump(dist);
         }
         else
         {
             rb.linearVelocity = new Vector2(0f, rb.linearVelocity.y);
             SetSpeed(0f);
+        }
+    }
+
+    
+    void UpdateAirState()
+    {
+        if (animator != null)
+            animator.SetBool("InAir", Mathf.Abs(rb.linearVelocity.y) > 0.1f);
+    }
+
+    
+    void TryJump(float dist)
+    {
+        bool onGround = Mathf.Abs(rb.linearVelocity.y) < 0.05f;
+        bool playerAbove = player.position.y > transform.position.y + 1.5f;
+
+        if (onGround && playerAbove && dist < 6f && Time.time >= nextJumpTime)
+        {
+            rb.linearVelocity = new Vector2(rb.linearVelocity.x, jumpForce);
+            nextJumpTime = Time.time + jumpCooldown;
         }
     }
 
@@ -134,7 +180,7 @@ public class Enemy : MonoBehaviour
 
         Vector2 hoverPoint = new Vector2(player.position.x, player.position.y + hoverHeight);
         Vector2 toPoint = hoverPoint - (Vector2)transform.position;
-        rb.linearVelocity = Vector2.ClampMagnitude(toPoint * 2f, moveSpeed); 
+        rb.linearVelocity = Vector2.ClampMagnitude(toPoint * 2f, moveSpeed);
         SetSpeed(1f);
     }
 
@@ -171,8 +217,13 @@ public class Enemy : MonoBehaviour
     {
         attacking = true;
         nextAttackTime = Time.time + attackCooldown;
-        if (animator != null) animator.SetTrigger(useSecondAttack ? "Attack2" : "Attack1");
-        useSecondAttack = !useSecondAttack;
+
+        if (animator != null)
+        {
+            int variants = bossMode ? 3 : 2;               
+            animator.SetTrigger("Attack" + (attackIndex + 1));
+            attackIndex = (attackIndex + 1) % variants;
+        }
 
         yield return new WaitForSeconds(hitDelay);
 
@@ -194,14 +245,31 @@ public class Enemy : MonoBehaviour
     public void TakeDamage(float amount)
     {
         if (dead) return;
+        if (bossMode && !enabled) return;   
+
         health -= amount;
 
-        if (health <= 0f) StartCoroutine(Die());
-        else
+        if (health <= 0f)
         {
-            if (hasHitAnimation && animator != null) animator.SetTrigger("Hit");
-            StartCoroutine(Flash());
+            StartCoroutine(Die());
+            return;
         }
+
+       
+        if (bossMode && !enraged && Health01 <= 0.5f)
+        {
+            enraged = true;
+            moveSpeed *= enrageSpeedMultiplier;
+            attackCooldown *= 0.7f;
+        }
+
+        if (hasHitAnimation && animator != null && Time.time >= nextHurtTime)
+        {
+            animator.SetTrigger("Hit");
+            nextHurtTime = Time.time + (bossMode ? hurtCooldown : 0f);
+        }
+
+        StartCoroutine(Flash());
     }
 
     IEnumerator Die()
@@ -210,8 +278,13 @@ public class Enemy : MonoBehaviour
         rb.linearVelocity = Vector2.zero;
         foreach (Collider2D c in GetComponents<Collider2D>()) c.enabled = false;
         rb.simulated = false;
-        if (animator != null) animator.SetTrigger("Dead");
+        if (animator != null)
+        {
+            if (bossMode) animator.SetBool("InAir", false);
+            animator.SetTrigger("Dead");
+        }
         yield return new WaitForSeconds(deathTime);
+        OnDied?.Invoke();
         Destroy(gameObject);
     }
 

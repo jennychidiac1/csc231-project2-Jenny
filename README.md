@@ -100,9 +100,7 @@ A girl who wants to look busy without actually having to do any work. Efficiency
 - **Programming Language:** C#
 - **Project:** CSC 231 – Project 2: Platformer MVP
 
-## Credits & Asset Attributions
-
-[Paste the complete asset credits list here, including the source links and license information for each asset.]
+PS; The browser version hangs on the loading screen on itch.io; the Windows build is attached.
 
 ## AI Disclosure
 

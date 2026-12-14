@@ -177,18 +177,24 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Enemy
   health: 2
-  moveSpeed: 3
+  moveSpeed: 2
   chaseRange: 3
   spriteFacesRight: 0
   deathTime: 1
   attackRange: 1.3
-  attackCooldown: 2
+  attackVerticalRange: 1.5
+  attackCooldown: 3
   hitDelay: 2
   attackDamage: 1
-  flying: 1
-  hoverHeight: 2.5
-  diveSpeed: 2
   hasHitAnimation: 0
+  flying: 1
+  hoverHeight: 1
+  diveSpeed: 1
+  bossMode: 0
+  jumpForce: 12
+  jumpCooldown: 2
+  enrageSpeedMultiplier: 1.8
+  hurtCooldown: 1.2
 --- !u!50 &7187887841584752392
 Rigidbody2D:
   serializedVersion: 5

@@ -21,8 +21,10 @@ public class Enemy : MonoBehaviour
 
     [Header("Flying (bat)")]
     [SerializeField] private bool flying = false;
-    [SerializeField] private float hoverHeight = 2.5f;
-    [SerializeField] private float diveSpeed = 7f;
+    [SerializeField] private float hoverHeight = 1f;
+    [SerializeField] private float hoverDistance = 2.5f;   // how far to the side the bat floats
+    [SerializeField] private float diveSpeed = 5f;
+    [SerializeField] private float recoverTime = 0.8f;     // pause after a dive: the player's chance to hit it
 
     [Header("Boss")]
     [SerializeField] private bool bossMode = false;
@@ -57,14 +59,14 @@ public class Enemy : MonoBehaviour
         animator = GetComponentInChildren<Animator>();
         baseColor = sr.color;
         maxHealth = health;
-        if (flying) rb.gravityScale = 0f;  
+        if (flying) rb.gravityScale = 0f;   // bats don't fall
     }
 
     void OnEnable()
     {
         if (bossMode)
         {
-            poppedIn = true;  
+            poppedIn = true;   // the boss is already standing there, so no grow-in effect
             return;
         }
         StartCoroutine(PopIn());
@@ -100,7 +102,7 @@ public class Enemy : MonoBehaviour
 
         if (attacking)
         {
-           
+            // ground enemies stand still while attacking; the bat is moved by Swoop()
             if (!flying) rb.linearVelocity = new Vector2(0f, rb.linearVelocity.y);
             return;
         }
@@ -116,7 +118,7 @@ public class Enemy : MonoBehaviour
 
         if (flying)
         {
-            FlyingMove(dx, dist);
+            FlyingMove(dist);
             return;
         }
 
@@ -142,14 +144,14 @@ public class Enemy : MonoBehaviour
         }
     }
 
-    
+    // Boss: tell the Animator whether he is off the ground
     void UpdateAirState()
     {
         if (animator != null)
             animator.SetBool("InAir", Mathf.Abs(rb.linearVelocity.y) > 0.1f);
     }
 
-    
+    // Boss: jump when the player is on something higher
     void TryJump(float dist)
     {
         bool onGround = Mathf.Abs(rb.linearVelocity.y) < 0.05f;
@@ -162,8 +164,8 @@ public class Enemy : MonoBehaviour
         }
     }
 
-    
-    void FlyingMove(float dx, float dist)
+    // Bat: float off to one side of the player at head height, then swoop when in position.
+    void FlyingMove(float dist)
     {
         if (dist >= chaseRange)
         {
@@ -172,14 +174,19 @@ public class Enemy : MonoBehaviour
             return;
         }
 
-        if (Mathf.Abs(dx) < 1f && Time.time >= nextAttackTime)
+        float side = Mathf.Sign(transform.position.x - player.position.x);
+        if (side == 0f) side = 1f;
+
+        Vector2 hoverPoint = new Vector2(player.position.x + side * hoverDistance,
+                                         player.position.y + hoverHeight);
+        Vector2 toPoint = hoverPoint - (Vector2)transform.position;
+
+        if (toPoint.magnitude < 0.6f && Time.time >= nextAttackTime)
         {
             StartCoroutine(Swoop());
             return;
         }
 
-        Vector2 hoverPoint = new Vector2(player.position.x, player.position.y + hoverHeight);
-        Vector2 toPoint = hoverPoint - (Vector2)transform.position;
         rb.linearVelocity = Vector2.ClampMagnitude(toPoint * 2f, moveSpeed);
         SetSpeed(1f);
     }
@@ -190,11 +197,11 @@ public class Enemy : MonoBehaviour
         nextAttackTime = Time.time + attackCooldown;
         if (animator != null) animator.SetTrigger("Attack1");
 
-        Vector2 target = player.position;   
+        Vector2 target = player.position;   // aims where she WAS, so she can dodge
         bool hit = false;
         float t = 0f;
 
-        while (t < 0.5f && !dead)
+        while (t < 0.4f && !dead)
         {
             Vector2 dir = (target - (Vector2)transform.position).normalized;
             rb.linearVelocity = dir * diveSpeed;
@@ -210,6 +217,10 @@ public class Enemy : MonoBehaviour
             yield return null;
         }
 
+        // after the dive the bat hangs for a moment: that is the player's chance to hit it
+        rb.linearVelocity = Vector2.zero;
+        yield return new WaitForSeconds(recoverTime);
+
         attacking = false;
     }
 
@@ -220,7 +231,7 @@ public class Enemy : MonoBehaviour
 
         if (animator != null)
         {
-            int variants = bossMode ? 3 : 2;               
+            int variants = bossMode ? 3 : 2;               // boss cycles attack 1, 2, 3
             animator.SetTrigger("Attack" + (attackIndex + 1));
             attackIndex = (attackIndex + 1) % variants;
         }
@@ -245,7 +256,7 @@ public class Enemy : MonoBehaviour
     public void TakeDamage(float amount)
     {
         if (dead) return;
-        if (bossMode && !enabled) return;   
+        if (bossMode && !enabled) return;   // can't hurt the boss before the fight starts
 
         health -= amount;
 
@@ -255,7 +266,7 @@ public class Enemy : MonoBehaviour
             return;
         }
 
-       
+        // below half health the boss gets faster and attacks more often
         if (bossMode && !enraged && Health01 <= 0.5f)
         {
             enraged = true;
